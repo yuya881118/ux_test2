@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UX検定 単語帳（6択版）</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>UX検定 単語帳（6択版）</h1>
+    <button id="menuButton">☰ 設定</button>
+  </header>
+
+  <nav id="drawer" class="drawer hidden">
+    <h2>設定</h2>
+    <label><input type="checkbox" id="examMode" /> 試験モード（最後にまとめて採点）</label><br>
+    <label><input type="checkbox" id="timerToggle" checked /> 制限時間オン</label><br>
+    <label>制限時間（秒）: <input type="number" id="seconds" value="20" min="5" max="180"></label><br>
+    <button id="closeDrawer">閉じる</button>
+  </nav>
+
+  <main class="container">
+    <section id="intro" class="card">
+      <p>開始を押すと6択問題が始まります。</p>
+      <button id="startButton" class="primary">開始</button>
+    </section>
+
+    <section id="quiz" class="card hidden">
+      <div class="status">
+        <span id="progressText"></span>
+        <span id="timer"></span>
+      </div>
+      <h2 id="questionText"></h2>
+      <div id="options" class="options"></div>
+      <button id="nextBtn" class="primary hidden">次へ</button>
+    </section>
+
+    <section id="result" class="card hidden">
+      <h2>結果</h2>
+      <p id="scoreLine"></p>
+      <div id="categoryStats"></div>
+      <h3>間違えた問題</h3>
+      <div id="reviewList"></div>
+      <button id="retryWrong" class="secondary">誤答のみ再挑戦</button>
+      <button id="retryAll" class="primary">もう一度</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
